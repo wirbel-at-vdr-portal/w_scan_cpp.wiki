@@ -1,0 +1,53 @@
+w_scan_cpp is a channel scanner for digital TV and successor of w_scan.
+
+= Official Download =
+[https://www.gen2vdr.de/wirbel/w_scan_cpp/index2.html latest download]
+
+= more details =
+-> see Download
+
+= How to build =
+<pre>
+tar xf w_scan_cpp-YYYYMMDD
+cd w_scan_cpp-YYYYMMDD
+make download
+make -j8
+make install
+</pre>
+
+= Usage =
+combine at the command line switches for 
+== what hardware to use ==
+* <i>-fc</i> - Cable DVB (DVB-C)
+* <i>-fs</i> - Satellite DVB (DVB-S/S2)
+* <i>-ft</i> - Terrestrial DVB (DVB-T/T2)
+* <i>-fa</i> - ATSC
+* <i>--satip</i> - if you are using a SAT>IP device, combine this with -fc, -ft or -fs
+* sometimes, there are more things to define, in such cases use the commandline help (-h and -H)
+** diseqc switches
+** diseqc rotors
+** usals rotors
+** SCR config (Unicable or Jess)
+** non-standard LNBs
+** special DVB-C Symbolrates
+** which frontend to use, if more than one
+
+== for -ft, -fc, -fa, specify your Country ==
+<i>-c ID</i> - the two letter country ID (use -c? for list)
+
+== for -fs, specify the Satellite ==
+<i>-s ID</i> - the satellite ID (use -s? for list)
+
+== and choose a output format for the data ==
+This program may generate one of
+* -I, --output-ini = generate transponder ini
+* -L, --output-VLC = VLC xspf playlist
+* -V, --output-VLC-satip = generate VLC xspf playlist for SAT>IP
+* -M, --output-mplayer = mplayer format, similar to X
+* -X, --output-xine = czap/tzap/xine channels.conf
+* -x, --output-initial = "initial tuning data" for dvbv5-scan
+* -Y FILENAME, --output-dat FILENAME = generate channels.dat for SAT>IP DvbViewer Lite
+
+If nothing was specified, a [http://www.tvdr.de VDR] channel list will be generated.
+
+There's also an option to output the channels in a sorted way.
